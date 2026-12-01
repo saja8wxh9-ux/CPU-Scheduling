@@ -2,6 +2,10 @@
 
 An interactive educational web application designed to help computer science students understand, simulate, and compare CPU scheduling algorithms.
 
+## Live Demo
+
+[Launch CPU Scheduling Academy](https://saja8wxh9-ux.github.io/CPU-Scheduling/)
+
 ## Project Overview
 
 This project combines operating systems concepts with front-end web development to provide a practical and interactive learning experience.
