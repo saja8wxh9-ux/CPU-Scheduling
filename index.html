@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn, simulate and compare CPU scheduling algorithms through interactive educational tools.">
+    <title>CPU Scheduling Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" aria-label="Main navigation">
+
+        <a href="index.html" class="logo">
+            CPU Scheduling
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html" class="active" aria-current="page">Home</a>
+            <a href="learn.html">Learn</a>
+            <a href="algorithm.html">Simulate</a>
+            <a href="comparison.html">Compare</a>
+            <button id="theme-toggle" type="button" aria-label="Switch color theme">
+                ☀
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+
+        <span class="hero-label">
+            INTERACTIVE LEARNING PLATFORM
+        </span>
+
+        <h1>CPU Scheduling Academy</h1>
+
+        <p>
+            Master CPU scheduling algorithms through
+            interactive simulations, educational tutorials,
+            quizzes and performance comparisons.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="learn.html" class="primary-btn">
+                Start Learning
+            </a>
+
+            <a href="algorithm.html" class="secondary-btn">
+                Try Simulator
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Platform Statistics -->
+        <section class="platform-stats" aria-label="Platform statistics">
+
+            <div class="stat-item">
+                <strong>6</strong>
+                <span>Algorithms</span>
+            </div>
+
+            <div class="stat-item">
+                <strong>6</strong>
+                <span>Scheduling Algorithms</span>
+            </div>
+
+            <div class="stat-item">
+                <strong>30</strong>
+                <span>Quiz Questions</span>
+            </div>
+
+            <div class="stat-item">
+                <strong>5</strong>
+                <span>Performance Metrics</span>
+            </div>
+
+        </section>
+
+        <!-- Main Features -->
+        <section class="features-section">
+
+            <h2>Explore the Platform</h2>
+
+            <p class="section-description">
+                Everything you need to understand CPU scheduling.
+            </p>
+
+            <div class="features-grid">
+
+                <!-- Learn -->
+                <article class="feature-card">
+
+                    <span class="feature-number">01</span>
+
+                    <h3>Learn</h3>
+
+                    <p>
+                        Understand scheduling algorithms through
+                        explanations, video tutorials and solved examples.
+                    </p>
+
+                    <a href="learn.html" class="feature-link">
+                        Start Learning &rarr;
+                    </a>
+
+                </article>
+
+                <!-- Simulate and Practice -->
+                <article class="feature-card">
+
+                    <span class="feature-number">02</span>
+
+                    <h3>Simulate &amp; Practice</h3>
+
+                    <p>
+                        Run interactive simulations, visualize Gantt
+                        charts and test your knowledge with quizzes.
+                    </p>
+
+                    <a href="algorithm.html" class="feature-link">
+                        Explore Algorithms &rarr; </a>
+
+                </article>
+
+                <!-- Compare -->
+                <article class="feature-card">
+
+                    <span class="feature-number">03</span>
+
+                    <h3>Compare</h3>
+
+                    <p>
+                        Compare scheduling algorithms using the same
+                        processes and analyze their performance.
+                    </p>
+
+                    <a href="comparison.html" class="feature-link">
+                        Compare Algorithms &rarr;
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Available Algorithms -->
+        <section class="algorithms-section">
+
+            <h2>Scheduling Algorithms</h2>
+
+            <p class="section-description">
+                Choose an algorithm to start your simulation.
+            </p>
+
+            <div class="algorithms-grid">
+
+                <a href="algorithm.html?algorithm=fcfs" class="algorithm-card">
+
+                    <span class="algorithm-tag">
+                        Non-Preemptive
+                    </span>
+
+                    <h3>FCFS</h3>
+
+                    <p>First Come First Served</p>
+
+                </a>
+
+                <a href="algorithm.html?algorithm=sjf" class="algorithm-card">
+
+                    <span class="algorithm-tag">
+                        Non-Preemptive
+                    </span>
+
+                    <h3>SJF</h3>
+
+                    <p>Shortest Job First</p>
+
+                </a>
+
+                <a href="algorithm.html?algorithm=srtf" class="algorithm-card">
+
+                    <span class="algorithm-tag">
+                        Preemptive
+                    </span>
+
+                    <h3>SRTF</h3>
+
+                    <p>Shortest Remaining Time First</p>
+
+                </a>
+
+                <a href="algorithm.html?algorithm=rr" class="algorithm-card">
+
+                    <span class="algorithm-tag">
+                        Preemptive
+                    </span>
+
+                    <h3>Round Robin</h3>
+
+                    <p>Time Quantum Scheduling</p>
+
+                </a>
+
+                <a href="algorithm.html?algorithm=priority-np" class="algorithm-card">
+
+                    <span class="algorithm-tag">
+                        Non-Preemptive
+                    </span>
+
+                    <h3>Priority Scheduling</h3>
+
+                    <p>Non-Preemptive Priority</p>
+
+                </a>
+
+                <a href="algorithm.html?algorithm=priority-p" class="algorithm-card">
+
+                    <span class="algorithm-tag">
+                        Preemptive
+                    </span>
+
+                    <h3>Priority Scheduling</h3>
+
+                    <p>Preemptive Priority</p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>CPU Scheduling Academy</p>
+        <p>An interactive educational platform for Operating Systems.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+        <p>Designed &amp; Developed by Saja Mohammed Alharbi</p>
+        <p>&copy; 2026 CPU Scheduling Academy</p>
+    </footer>
+    <script src="content.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulate & Practice | CPU Scheduling Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="simulator-page">
+
+    <!-- 1. Navigation -->
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">CPU Scheduling</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="learn.html">Learn</a>
+            <a href="algorithm.html" class="active" aria-current="page">Simulate</a>
+            <a href="comparison.html">Compare</a>
+        </div>
+    </nav>
+
+    <!-- 2. Header -->
+    <header>
+        <span class="hero-label">INTERACTIVE SIMULATOR</span>
+
+        <h1>Simulate & Practice</h1>
+
+        <p>Explore, visualize and practice CPU scheduling algorithms.</p>
+    </header>
+
+    <main>
+
+        <!-- 3. Algorithm Selection -->
+        <section class="algorithm-section">
+            <h2>Select Algorithm</h2>
+
+            <label for="algorithm">Scheduling Algorithm:</label>
+
+            <select id="algorithm">
+                <option value="fcfs">FCFS</option>
+                <option value="sjf">SJF</option>
+                <option value="srtf">SRTF</option>
+                <option value="rr">Round Robin</option>
+                <option value="priority-np">Non-Preemptive Priority</option>
+                <option value="priority-p">Preemptive Priority</option>
+            </select>
+        </section>
+
+        <!-- 4. Algorithm Overview -->
+        <section class="overview-section">
+            <h2>Algorithm Overview</h2>
+
+            <div id="algorithm-overview">
+                <span id="algorithm-type" class="algorithm-tag"></span>
+
+                <h3 id="algorithm-name"></h3>
+
+                <p id="algorithm-description"></p>
+
+                <ul id="algorithm-rules"></ul>
+            </div>
+
+            <a href="learn.html" class="secondary-btn">
+                Learn More
+            </a>
+        </section>
+
+        <!-- 5. Process Inputs -->
+        <section class="process-section">
+            <h2>Processes</h2>
+
+            <p class="section-description">
+                Enter your process information or load a ready-made example.
+            </p>
+
+            <table id="process-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Process ID</th>
+                        <th scope="col">Arrival Time</th>
+                        <th scope="col">Burst Time</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="process-body"></tbody>
+            </table>
+            <div id="quantum-section" hidden>
+                <label for="quantum">Time Quantum:</label>
+                <input type="number" id="quantum" min="1" max="1000" step="1" value="3">
+            </div>
+            <div class="process-controls">
+                <button type="button" id="add-process">
+                    + Add Process
+                </button>
+
+                <button type="button" id="load-example">
+                    Load Example
+                </button>
+
+                <button type="button" id="reset">
+                    Reset
+                </button>
+
+                <button type="button" id="run">
+                    Run Simulation
+                </button>
+            </div>
+
+            <div id="error-message" role="alert"></div>
+        </section>
+
+        <!-- 6. Gantt Chart -->
+        <section class="gantt-section">
+            <h2>Gantt Chart</h2>
+
+            <p class="section-description">
+                Visualize the execution timeline of each process.
+            </p>
+
+            <div id="gantt-chart"></div>
+        </section>
+
+        <!-- 7. Step-by-Step Execution -->
+        <section class="steps-section">
+            <h2>Step-by-Step Execution</h2>
+
+            <p class="section-description">
+                Follow the scheduling process one step at a time.
+            </p>
+
+            <div id="execution-steps" aria-live="polite">
+                <p class="empty-message">
+                    Run the simulation to display execution steps.
+                </p>
+            </div>
+
+            <div class="step-controls">
+                <button type="button" id="previous-step" disabled>
+                    Previous
+                </button>
+
+                <span id="step-counter">0 / 0</span>
+
+                <button type="button" id="next-step" disabled>
+                    Next
+                </button>
+
+                <button type="button" id="show-all-steps" disabled>
+                    Show All
+                </button>
+            </div>
+        </section>
+
+        <!-- 8. Scheduling Results -->
+        <section class="results-section">
+            <h2>Scheduling Results</h2>
+
+            <p class="section-description">
+                Review the calculated scheduling times for each process.
+            </p>
+
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Process</th>
+                        <th scope="col">Completion Time</th>
+                        <th scope="col">Waiting Time</th>
+                        <th scope="col">Turnaround Time</th>
+                        <th scope="col">Response Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="results-body"></tbody>
+            </table>
+
+            <!-- Performance Metrics -->
+            <div class="performance-metrics">
+                <h3>Performance Metrics</h3>
+
+                <p>
+                    Average Waiting Time:
+                    <span id="avg-waiting">--</span>
+                </p>
+
+                <p>
+                    Average Turnaround Time:
+                    <span id="avg-turnaround">--</span>
+                </p>
+
+                <p>
+                    Average Response Time:
+                    <span id="avg-response">--</span>
+                </p>
+
+                <p>
+                    CPU Utilization:
+                    <span id="cpu-utilization">--</span>
+                </p>
+
+                <p>
+                    Throughput:
+                    <span id="throughput">--</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- 9. Practice Quiz -->
+        <section class="quiz-section">
+            <h2>Practice Quiz</h2>
+
+            <p class="section-description">
+                Test your understanding of the selected algorithm.
+            </p>
+
+            <div class="quiz-progress">
+                <span id="quiz-counter">Question 1 of 5</span>
+
+                <span id="quiz-score">Score: 0 / 5</span>
+            </div>
+
+            <div class="quiz-progress-track">
+                <div id="quiz-progress-bar"></div>
+            </div>
+
+            <div id="quiz-container"></div>
+
+            <div id="quiz-feedback" aria-live="polite"></div>
+
+            <div class="quiz-controls">
+                <button type="button" id="check-answer" disabled>
+                    Check Answer
+                </button>
+
+                <button type="button" id="next-question" disabled>
+                    Next Question
+                </button>
+
+                <button type="button" id="restart-quiz" hidden>
+                    Restart Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- 10. Comparison -->
+        <section class="learning-actions">
+            <h2>Compare Scheduling Algorithms</h2>
+
+            <p>
+                Compare different scheduling algorithms using
+                the same process data and performance metrics.
+            </p>
+
+            <a href="comparison.html" class="primary-btn">
+                Compare Algorithms &rarr;
+            </a>
+
+            <a href="learn.html" class="secondary-btn">
+                Back to Learn
+            </a>
+        </section>
+
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="site-footer">
+        <p>CPU Scheduling Academy</p>
+        <p>An interactive educational platform for Operating Systems.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+        <p>Designed &amp; Developed by Saja Mohammed Alharbi</p>
+        <p>&copy; 2026 CPU Scheduling Academy</p>
+    </footer>
+
+    <!-- 12. JavaScript Files -->
+    <script src="content.js"></script>
+    <script src="algorithms.js"></script>
+    <script src="script.js"></script>
+    <script src="quiz.js"></script>
+
+</body>
+
+</html>

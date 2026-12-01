@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare | CPU Scheduling Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .chart-row {
+            margin: 16px 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .chart-track {
+            background: var(--background);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            height: 22px;
+            background: var(--primary);
+            border-radius: 6px;
+        }
+
+        .chart-bar.best {
+            background: #b9d5c3;
+        }
+
+        .best-value {
+            color: #b9d5c3;
+            font-weight: bold;
+        }
+
+        #comparison-quantum {
+            max-width: 160px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. Navigation -->
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">CPU Scheduling</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="learn.html">Learn</a>
+            <a href="algorithm.html">Simulate</a>
+            <a href="comparison.html" class="active" aria-current="page">Compare</a>
+        </div>
+    </nav>
+
+    <!-- 2. Header -->
+    <header>
+        <span class="hero-label">PERFORMANCE ANALYSIS</span>
+        <h1>Compare Algorithms</h1>
+        <p>Compare six CPU scheduling algorithms using the same process data.</p>
+    </header>
+
+    <main>
+        <!-- 3. Process Inputs -->
+        <section class="process-section">
+            <h2>Process Data</h2>
+            <p class="section-description">
+                Use your last simulation data or enter new processes.
+                Smaller priority numbers indicate higher priority.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Process ID</th>
+                        <th>Arrival Time</th>
+                        <th>Burst Time</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-body"></tbody>
+            </table>
+            <div style="margin: 20px 0;">
+                <label for="comparison-quantum">Time Quantum (Round Robin):</label>
+                <input type="number" id="comparison-quantum" min="1" max="1000" value="3">
+            </div>
+            <div class="process-controls">
+                <button id="add-comparison">+ Add Process</button>
+                <button id="load-comparison">Load Example</button>
+                <button id="reset-comparison">Reset</button>
+                <button id="compare-all" class="primary-btn">Compare All Algorithms</button>
+            </div>
+            <div id="error-message" role="alert"></div>
+        </section>
+
+        <!-- 4. Comparison Table -->
+        <section class="comparison-section" id="comparison-results" hidden>
+            <h2>Performance Comparison</h2>
+            <p class="section-description">
+                Green values represent the best performance for each metric.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Avg. Waiting</th>
+                        <th>Avg. Turnaround</th>
+                        <th>Avg. Response</th>
+                        <th>CPU Utilization</th>
+                        <th>Throughput</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-table"></tbody>
+            </table>
+        </section>
+
+        <!-- 5. Performance Chart -->
+        <section id="chart-section" hidden>
+            <h2>Performance Chart</h2>
+            <label for="metric-select">Select Metric:</label>
+            <select id="metric-select"></select>
+            <div id="comparison-chart"></div>
+            <p class="section-description">
+                CPU Utilization and Throughput may be equal
+                across all algorithms because they process
+                the same workload without context switching overhead.
+            </p>
+        </section>
+
+        <!-- 6. Best Algorithms -->
+        <section id="best-section" hidden>
+            <h2>Best Performing Algorithms</h2>
+            <p class="section-description">
+                The best algorithm depends on the selected performance metric.
+            </p>
+            <div class="comparison-grid" id="best-algorithms"></div>
+        </section>
+
+        <section class="learning-actions">
+            <h2>Continue Learning</h2>
+            <p>Explore the algorithms and practice with different process data.</p>
+            <a href="algorithm.html" class="primary-btn">Back to Simulator</a>
+            <a href="learn.html" class="secondary-btn">Learn Algorithms</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>CPU Scheduling Academy</p>
+        <p>An interactive educational platform for Operating Systems.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+        <p>Designed &amp; Developed by Saja Mohammed Alharbi</p>
+        <p>&copy; 2026 CPU Scheduling Academy</p>
+    </footer>
+
+    <script src="algorithms.js"></script>
+    <script>
+        // 7. Configuration
+        const get = id => document.getElementById(id);
+        const names = {
+            fcfs: "FCFS", sjf: "SJF", srtf: "SRTF", rr: "Round Robin",
+            "priority-np": "Non-Preemptive Priority",
+            "priority-p": "Preemptive Priority"
+        };
+        const metrics = [
+            { key: "averageWaiting", name: "Average Waiting Time", min: true },
+            { key: "averageTurnaround", name: "Average Turnaround Time", min: true },
+            { key: "averageResponse", name: "Average Response Time", min: true },
+            { key: "cpuUtilization", name: "CPU Utilization", min: false },
+            { key: "throughput", name: "Throughput", min: false }
+        ];
+        let comparisonData = [], processCount = 0;
+        const body = get("comparison-body");
+
+        function clearResults() {
+            comparisonData = [];
+            ["comparison-results", "chart-section", "best-section"]
+                .forEach(id => get(id).hidden = true);
+        }
+
+        // 8. Process Management
+        function addRow(arrival = 0, burst = 1, priority = 1) {
+            if (body.rows.length >= 20) {
+                get("error-message").textContent = "Maximum 20 processes.";
+                return;
+            }
+            const row = body.insertRow();
+            row.dataset.id = `P${++processCount}`;
+            row.innerHTML = `<td>${row.dataset.id}</td>
+        <td><input type="number" min="0" max="1000" value="${arrival}"></td>
+        <td><input type="number" min="1" max="1000" value="${burst}"></td>
+        <td><input type="number" min="0" max="1000" value="${priority}"></td>
+        <td><button type="button">Remove</button></td>`;
+            row.querySelector("button").onclick = () => {
+                row.remove();
+                clearResults();
+            };
+            clearResults();
+        }
+
+        function reset() {
+            body.innerHTML = "";
+            processCount = 0;
+            get("comparison-quantum").value = 3;
+            get("error-message").textContent = "";
+            clearResults();
+        }
+
+        function loadExample() {
+            reset();
+            addRow(0, 5, 2);
+            addRow(1, 3, 1);
+            addRow(2, 2, 3);
+        }
+
+        function loadSavedData() {
+            try {
+                const saved = JSON.parse(sessionStorage.getItem("cpuSchedulingData"));
+                if (!saved || !Array.isArray(saved.processes) || !saved.processes.length)
+                    return loadExample();
+                reset();
+                saved.processes.forEach(p => addRow(p.arrival, p.burst, p.priority ?? 1));
+                get("comparison-quantum").value = saved.quantum ?? 3;
+            } catch {
+                loadExample();
+            }
+        }
+
+        // 9. Input Validation
+        function readValue(input, min) {
+            const value = Number(input.value);
+            if (input.value.trim() === "" || !Number.isInteger(value) ||
+                value < min || value > 1000)
+                throw new Error(`Enter integers between ${min} and 1000.`);
+            return value;
+        }
+
+        function compareAll() {
+            clearResults();
+            get("error-message").textContent = "";
+            try {
+                if (!body.rows.length) throw new Error("Add at least one process.");
+                const processes = Array.from(body.rows).map(row => {
+                    const inputs = row.querySelectorAll("input");
+                    return {
+                        id: row.dataset.id, arrival: readValue(inputs[0], 0),
+                        burst: readValue(inputs[1], 1), priority: readValue(inputs[2], 0)
+                    };
+                });
+                if (processes.reduce((sum, p) => sum + p.burst, 0) > 5000)
+                    throw new Error("Total burst time must not exceed 5000.");
+                const quantum = readValue(get("comparison-quantum"), 1);
+                comparisonData = Object.keys(names).map(id => ({
+                    name: names[id], ...runAlgorithm(id, processes.map(p => ({ ...p })), quantum)
+                }));
+                renderComparison();
+                renderChart();
+                renderBest();
+                ["comparison-results", "chart-section", "best-section"]
+                    .forEach(id => get(id).hidden = false);
+            } catch (error) {
+                get("error-message").textContent = error.message;
+            }
+        }
+
+        // 10. Results and Best Values
+        function bestValue(metric) {
+            const values = comparisonData.map(r => r[metric.key]);
+            return metric.min ? Math.min(...values) : Math.max(...values);
+        }
+        function isBest(result, metric) {
+            return Math.abs(result[metric.key] - bestValue(metric)) < 0.000000001;
+        }
+        function format(value, metric) {
+            return value.toFixed(metric.key === "throughput" ? 3 : 2) +
+                (metric.key === "cpuUtilization" ? "%" : "");
+        }
+        function renderComparison() {
+            get("comparison-table").innerHTML = comparisonData.map(r =>
+                `<tr><td>${r.name}</td>${metrics.map(m =>
+                    `<td class="${isBest(r, m) ? "best-value" : ""}">
+                ${format(r[m.key], m)}</td>`).join("")}</tr>`
+            ).join("");
+        }
+
+        // 11. Performance Chart
+        function renderChart() {
+            if (!comparisonData.length) return;
+            const metric = metrics.find(m => m.key === get("metric-select").value);
+            const max = Math.max(...comparisonData.map(r => r[metric.key]), 0.0001);
+            get("comparison-chart").innerHTML = comparisonData.map(r => `
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>${r.name}</span><span>${format(r[metric.key], metric)}</span>
+            </div>
+            <div class="chart-track">
+                <div class="chart-bar ${isBest(r, metric) ? "best" : ""}"
+                    style="width:${r[metric.key] / max * 100}%"></div>
+            </div>
+        </div>`).join("");
+        }
+
+        function renderBest() {
+            get("best-algorithms").innerHTML = metrics.map(m => `
+        <div class="comparison-card best">
+            <h3>${m.name}</h3>
+            <p>${comparisonData.filter(r => isBest(r, m)).map(r => r.name).join(", ")}</p>
+            <p class="best-value">${format(bestValue(m), m)}</p>
+        </div>`).join("");
+        }
+
+        // 12. Event Listeners
+        get("metric-select").innerHTML = metrics.map(m =>
+            `<option value="${m.key}">${m.name}</option>`).join("");
+        get("add-comparison").onclick = () => addRow();
+        get("load-comparison").onclick = loadExample;
+        get("reset-comparison").onclick = reset;
+        get("compare-all").onclick = compareAll;
+        get("metric-select").onchange = renderChart;
+        body.addEventListener("input", clearResults);
+        get("comparison-quantum").addEventListener("input", clearResults);
+
+        loadSavedData();
+    </script>
+    <script src="content.js"></script>
+</body>
+
+</html>

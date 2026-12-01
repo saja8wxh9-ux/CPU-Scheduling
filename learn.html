@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn | CPU Scheduling Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="learn-page">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" aria-label="Main navigation">
+
+        <a href="index.html" class="logo">
+            CPU Scheduling
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="learn.html" class="active" aria-current="page">Learn</a>
+            <a href="algorithm.html">Simulate</a>
+            <a href="comparison.html">Compare</a>
+        </div>
+
+    </nav>
+
+    <!-- Page Header -->
+    <header>
+
+        <span class="hero-label">LEARNING CENTER</span>
+        <h1>Learn CPU Scheduling</h1>
+        <p>
+            Understand how operating systems schedule
+            processes and manage CPU execution.
+        </p>
+
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+        <section class="introduction-section">
+
+            <h2>What is CPU Scheduling?</h2>
+
+            <p>
+                CPU scheduling is the process of selecting
+                a ready process to execute on the CPU.
+                It aims to improve system performance,
+                reduce waiting time and use CPU resources
+                efficiently.
+            </p>
+
+        </section>
+
+        <!-- Educational Video -->
+        <section class="video-section">
+
+            <h2>Video Tutorial (Arabic)</h2>
+
+            <p class="section-description">
+                Learn how to solve CPU scheduling problems
+                through practical examples.
+            </p>
+
+            <div class="video-container">
+
+                <iframe src="https://www.youtube-nocookie.com/embed/XXrx9ricm_w" title="CPU Scheduling Arabic Tutorial"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <div class="video-info">
+
+                <h3>CPU Scheduling – Solved Examples</h3>
+
+                <p>Instructor: Mustafa Ahmed</p>
+
+                <p>Language: Arabic | Duration: 40:39</p>
+
+                <a href="https://youtu.be/XXrx9ricm_w" target="_blank" rel="noopener noreferrer" class="secondary-btn">
+
+                    Watch on YouTube
+                </a>
+            </div>
+        </section>
+
+        <!-- Basic Scheduling Concepts -->
+        <section class="concepts-section">
+
+            <h2>Key Scheduling Concepts</h2>
+
+            <div class="concepts-grid">
+
+                <article class="concept-card">
+                    <h3>Arrival Time (AT)</h3>
+                    <p>
+                        The time at which a process
+                        enters the system.
+                    </p>
+                </article>
+
+                <article class="concept-card">
+                    <h3>Burst Time (BT)</h3>
+                    <p>
+                        The total CPU execution time
+                        required by a process.
+                    </p>
+                </article>
+
+                <article class="concept-card">
+                    <h3>Completion Time (CT)</h3>
+                    <p>
+                        The time at which a process
+                        finishes execution.
+                    </p>
+                </article>
+
+                <article class="concept-card">
+                    <h3>Waiting Time (WT)</h3>
+                    <p>
+                        The total time a process spends
+                        waiting in the ready queue.
+                    </p>
+                </article>
+
+                <article class="concept-card">
+                    <h3>Turnaround Time (TAT)</h3>
+                    <p>
+                        The total time from process
+                        arrival to completion.
+                    </p>
+                </article>
+
+                <article class="concept-card">
+                    <h3>Response Time (RT)</h3>
+                    <p>
+                        The time from arrival until
+                        the process first receives the CPU.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Scheduling Formulas -->
+        <section class="formulas-section">
+
+            <h2>Scheduling Formulas</h2>
+
+            <div class="formula-card">
+
+                <h3>Turnaround Time</h3>
+
+                <code>TAT = CT - AT</code>
+
+            </div>
+
+            <div class="formula-card">
+
+                <h3>Waiting Time</h3>
+
+                <code>WT = TAT - BT</code>
+
+            </div>
+
+            <div class="formula-card">
+
+                <h3>Response Time</h3>
+
+                <code>RT = First Start Time - AT</code>
+
+            </div>
+
+            <div class="formula-card">
+
+                <h3>Average Waiting Time</h3>
+
+                <code>Average WT = Total WT / n</code>
+
+            </div>
+
+            <div class="formula-card">
+
+                <h3>Average Turnaround Time</h3>
+
+                <code>Average TAT = Total TAT / n</code>
+
+            </div>
+            <div class="formula-card">
+
+                <h3>CPU Utilization</h3>
+
+                <code>(CPU Busy Time / Total Time) × 100%</code>
+            </div>
+
+            <div class="formula-card">
+                <h3>Throughput</h3>
+                <code>Completed Processes / Total Time</code>
+            </div>
+            <div class="formula-card">
+
+                <h3>Average Response Time</h3>
+
+                <code>Average RT = Total RT / n</code>
+            </div>
+        </section>
+
+        <!-- Algorithm Learning Cards -->
+        <section class="learning-section">
+
+            <h2>Explore Scheduling Algorithms</h2>
+
+            <p class="section-description">
+                Select an algorithm to learn its rules,
+                advantages, disadvantages and examples.
+            </p>
+
+            <!-- Generated by content.js -->
+            <div id="learning-algorithms"></div>
+
+        </section>
+
+        <!-- Continue Learning -->
+        <section class="learning-actions">
+
+            <h2>Ready to Practice?</h2>
+
+            <p>
+                Apply what you have learned using
+                our interactive scheduling simulators.
+            </p>
+
+            <a href="algorithm.html" class="primary-btn">
+                Start Simulation
+            </a>
+
+            <a href="comparison.html" class="secondary-btn">
+                Compare Algorithms
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>CPU Scheduling Academy</p>
+        <p>An interactive educational platform for Operating Systems.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+        <p>Designed &amp; Developed by Saja Mohammed Alharbi</p>
+        <p>&copy; 2026 CPU Scheduling Academy</p>
+    </footer>
+
+    <script src="content.js"></script>
+
+</body>
+
+</html>
